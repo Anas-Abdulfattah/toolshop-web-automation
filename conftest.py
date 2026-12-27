@@ -1,8 +1,12 @@
 import pytest
 
 from config import settings
+from core.data_reader import read_json
 from core.driver_factory import BROWSERS, create_driver
 from core.logger import get_logger
+from pages.account_page import AccountPage
+from pages.header import Header
+from pages.login_page import LoginPage
 
 
 def pytest_addoption(parser):
@@ -24,3 +28,30 @@ def driver(request):
     yield driver
     driver.quit()
     get_logger().info("END %s", request.node.name)
+
+
+@pytest.fixture
+def header(driver, base_url):
+    return Header(driver, base_url)
+
+
+@pytest.fixture
+def login_page(driver, base_url):
+    return LoginPage(driver, base_url).open()
+
+
+@pytest.fixture
+def account_page(driver, base_url):
+    return AccountPage(driver, base_url)
+
+
+@pytest.fixture
+def customer():
+    return read_json("users.json")["customer"]
+
+
+@pytest.fixture
+def logged_in_user(login_page, header, customer):
+    login_page.login(customer["email"], customer["password"])
+    assert header.user_name() == customer["name"]
+    return customer

@@ -1,0 +1,4 @@
+case,email,password,message
+unknown_user,nobody@example.com,wrong-password,Invalid email or password
+wrong_email_format,not-an-email,wrong-password,Email format is invalid
+empty_password,nobody@example.com,,Password is required
