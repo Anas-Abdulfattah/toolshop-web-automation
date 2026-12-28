@@ -12,6 +12,7 @@ class CartPage(BasePage):
     TOTAL = by_data_test("cart-total")
     REMOVE = (By.CSS_SELECTOR, "app-cart .btn-danger")
     EMPTY_MESSAGE = (By.CSS_SELECTOR, "app-cart p")
+    PROCEED = by_data_test("proceed-1")
 
     def product_names(self):
         return self.get_texts(self.PRODUCT_NAMES)
@@ -35,3 +36,6 @@ class CartPage(BasePage):
 
     def empty_message(self):
         return self.get_text(self.EMPTY_MESSAGE)
+
+    def proceed_to_checkout(self):
+        self.click(self.PROCEED)

@@ -6,6 +6,7 @@ from core.driver_factory import BROWSERS, create_driver
 from core.logger import get_logger
 from pages.account_page import AccountPage
 from pages.cart_page import CartPage
+from pages.checkout_page import CheckoutPage
 from pages.header import Header
 from pages.home_page import HomePage
 from pages.login_page import LoginPage
@@ -64,6 +65,11 @@ def cart_page(driver, base_url):
 
 
 @pytest.fixture
+def checkout_page(driver, base_url):
+    return CheckoutPage(driver, base_url)
+
+
+@pytest.fixture
 def customer():
     return read_json("users.json")["customer"]
 
@@ -71,6 +77,11 @@ def customer():
 @pytest.fixture
 def products():
     return read_json("products.json")
+
+
+@pytest.fixture
+def order():
+    return read_json("checkout.json")
 
 
 @pytest.fixture

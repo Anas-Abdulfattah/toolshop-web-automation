@@ -1,0 +1,13 @@
+{
+  "address": {
+    "country": "NL",
+    "postal_code": "1234AB",
+    "house_number": "10"
+  },
+  "card": {
+    "number": "1111-2222-3333-4444",
+    "expiry": "12/2030",
+    "cvv": "123",
+    "holder": "Jane Doe"
+  }
+}

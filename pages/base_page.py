@@ -47,6 +47,9 @@ class BasePage:
             lambda _: self.get_text(locator) != old_text, f"Text did not change: {locator[1]}"
         )
 
+    def wait_has_value(self, locator):
+        self.wait.until(lambda _: self.get_value(locator) != "", f"No value in: {locator[1]}")
+
     @retry_on_stale
     def click(self, locator):
         self.logger.info("Click %s", locator[1])
