@@ -1,0 +1,10 @@
+{
+  "name": [
+    {"option": "name,asc", "descending": false},
+    {"option": "name,desc", "descending": true}
+  ],
+  "price": [
+    {"option": "price,asc", "descending": false},
+    {"option": "price,desc", "descending": true}
+  ]
+}

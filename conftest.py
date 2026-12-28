@@ -6,7 +6,9 @@ from core.driver_factory import BROWSERS, create_driver
 from core.logger import get_logger
 from pages.account_page import AccountPage
 from pages.header import Header
+from pages.home_page import HomePage
 from pages.login_page import LoginPage
+from pages.product_page import ProductPage
 
 
 def pytest_addoption(parser):
@@ -46,8 +48,23 @@ def account_page(driver, base_url):
 
 
 @pytest.fixture
+def home_page(driver, base_url):
+    return HomePage(driver, base_url).open()
+
+
+@pytest.fixture
+def product_page(driver, base_url):
+    return ProductPage(driver, base_url)
+
+
+@pytest.fixture
 def customer():
     return read_json("users.json")["customer"]
+
+
+@pytest.fixture
+def products():
+    return read_json("products.json")
 
 
 @pytest.fixture

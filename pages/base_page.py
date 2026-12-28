@@ -1,7 +1,7 @@
 from selenium.common.exceptions import ElementClickInterceptedException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support.ui import Select, WebDriverWait
 
 from config import settings
 from core.logger import get_logger
@@ -41,6 +41,11 @@ class BasePage:
             EC.element_to_be_clickable(locator), f"Not clickable: {locator[1]}"
         )
 
+    def wait_text_changed(self, locator, old_text):
+        self.wait.until(
+            lambda _: self.get_text(locator) != old_text, f"Text did not change: {locator[1]}"
+        )
+
     @retry_on_stale
     def click(self, locator):
         self.logger.info("Click %s", locator[1])
@@ -58,5 +63,25 @@ class BasePage:
         element.send_keys(text)
 
     @retry_on_stale
+    def select_option(self, locator, value):
+        self.logger.info("Select '%s' in %s", value, locator[1])
+        Select(self.wait_clickable(locator)).select_by_value(value)
+
+    @retry_on_stale
     def get_text(self, locator):
         return self.wait_visible(locator).text.strip()
+
+    @retry_on_stale
+    def get_texts(self, locator):
+        self.wait_visible(locator)
+        return [element.text.strip() for element in self.driver.find_elements(*locator)]
+
+    def get_price(self, locator):
+        return self.to_price(self.get_text(locator))
+
+    def get_prices(self, locator):
+        return [self.to_price(text) for text in self.get_texts(locator)]
+
+    @staticmethod
+    def to_price(text):
+        return float(text.replace("$", "").replace(",", ""))
