@@ -1,9 +1,12 @@
 import pytest
+from pytest_html import extras
+from pytest_metadata.plugin import metadata_key
 
 from config import settings
 from core.data_reader import read_json
 from core.driver_factory import BROWSERS, create_driver
 from core.logger import get_logger
+from core.screenshot import take_screenshot
 from pages.account_page import AccountPage
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
@@ -19,6 +22,21 @@ def pytest_addoption(parser):
     parser.addoption("--env", choices=list(settings.BASE_URLS), default="live")
 
 
+def pytest_configure(config):
+    config.stash[metadata_key]["Browser"] = config.getoption("--browser")
+    config.stash[metadata_key]["Shop"] = settings.BASE_URLS[config.getoption("--env")]
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_makereport(item, call):
+    report = yield
+    driver = getattr(item, "driver", None)
+    if report.failed and driver:
+        screenshot = take_screenshot(driver, item.name)
+        report.extras = [extras.png(screenshot)] if screenshot else []
+    return report
+
+
 @pytest.fixture
 def base_url(request):
     return settings.BASE_URLS[request.config.getoption("--env")]
@@ -29,7 +47,9 @@ def driver(request):
     browser = request.config.getoption("--browser")
     get_logger().info("START %s on %s", request.node.name, browser)
     driver = create_driver(browser, request.config.getoption("--headless"))
+    request.node.driver = driver
     yield driver
+    request.node.driver = None
     driver.quit()
     get_logger().info("END %s", request.node.name)
 

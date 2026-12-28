@@ -3,6 +3,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 LOGS_DIR = ROOT_DIR / "logs"
+SCREENSHOTS_DIR = ROOT_DIR / "reports" / "screenshots"
 
 BASE_URLS = {
     "live": "https://practicesoftwaretesting.com",
