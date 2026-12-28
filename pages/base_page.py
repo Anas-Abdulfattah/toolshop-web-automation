@@ -1,5 +1,6 @@
 from selenium.common.exceptions import ElementClickInterceptedException
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select, WebDriverWait
 
@@ -63,6 +64,13 @@ class BasePage:
         element.send_keys(text)
 
     @retry_on_stale
+    def replace_number(self, locator, number):
+        self.logger.info("Type '%s' into %s", number, locator[1])
+        element = self.wait_clickable(locator)
+        old_value = element.get_attribute("value")
+        element.send_keys(Keys.BACKSPACE * len(old_value), str(number), Keys.TAB)
+
+    @retry_on_stale
     def select_option(self, locator, value):
         self.logger.info("Select '%s' in %s", value, locator[1])
         Select(self.wait_clickable(locator)).select_by_value(value)
@@ -75,6 +83,10 @@ class BasePage:
     def get_texts(self, locator):
         self.wait_visible(locator)
         return [element.text.strip() for element in self.driver.find_elements(*locator)]
+
+    @retry_on_stale
+    def get_value(self, locator):
+        return self.wait_visible(locator).get_attribute("value")
 
     def get_price(self, locator):
         return self.to_price(self.get_text(locator))
