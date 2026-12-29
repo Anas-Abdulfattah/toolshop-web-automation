@@ -7,6 +7,7 @@ SCREENSHOTS_DIR = ROOT_DIR / "reports" / "screenshots"
 
 BASE_URLS = {
     "live": "https://practicesoftwaretesting.com",
+    "local": "http://localhost:4200",
 }
 
 EXPLICIT_WAIT = 20
